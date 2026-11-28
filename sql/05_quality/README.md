@@ -1,29 +1,13 @@
-# Step 5A — Data quality validation
+# Formal Phase 2 data quality
 
-**Owner:** ________ · **Marks:** Data Quality Validation (10) · **Needs first:** Steps 3 and 4 pushed
+Run after staging, dimensions, and facts:
 
-## Your job
-Prove the warehouse is complete, accurate and consistent, and record every result in a table (not just printed output).
+```text
+python etl/04_run_quality_checks.py
+```
 
-## Create these files
-- `00_create_dq_result_table.sql` — `dq_check_result` (check name, category, expected, actual, status PASS/FAIL, run time).
-- `10_completeness_checks.sql`, `20_accuracy_checks.sql`, `30_integrity_checks.sql`.
-- `40_negative_tests.sql` — on a scratch copy, inject a duplicate row and an orphan key and show the checks FAIL.
-- `../../etl/04_run_quality_checks.py` — runs everything and prints a PASS/FAIL summary.
-- `../../reports/phase2/Data_Quality_Report.pdf`.
+The package records completeness, accuracy, integrity, and isolated negative tests in `project_reporting.dq_run` and `project_reporting.dq_check_result`. Every result includes a run ID, expected value, actual value, PASS/FAIL, detail, and timestamp. Independent CSV parsing verifies hashes, source/staging/fact rows, totals, lineage, forecast eligibility, mappings, duplicate grains, foreign keys, and join safety.
 
-## Checks and the numbers you should get
-| Type | Check | Expected |
-|---|---|---|
-| Completeness | blank actual demand / forecast / total generation | 218 / 218 / 218 |
-| Completeness | authority-hours with any blank core measure (all three blank) | 316 (120) |
-| Completeness | expected-hour grid vs demand fact | 0 missing hours |
-| Accuracy | row counts vs source manifest | 87,720 demand · 727,720 generation |
-| Accuracy | total demand MWh: fact vs staging | equal |
-| Accuracy | fuel sum vs total generation, residual beyond max(10 MW, 1%) | 6,958 flagged of 87,471 comparable (PJM 6,873, ERCO 85) |
-| Accuracy | forecast-eligible pairs (actual > 0, forecast ≥ 0) | 87,399 |
-| Integrity | orphan foreign keys, both facts | 0 |
-| Integrity | duplicate business keys, both facts | 0 |
-| Integrity | join generation (aggregated first) to demand | demand count and total unchanged |
+Negative tests use temporary unconstrained copies, inject duplicate/orphan/missing-coverage/fan-out faults, and explicitly remove scratch objects. Use `--skip-negative-tests` only when fault injection is intentionally omitted.
 
-If your number differs, find out why before reporting it — a mismatch is either a bug or a finding.
+Measured JSON is written under `reports/phase2/evidence/`. Build the PDF with `python reports/phase2/build_data_quality_report.py`.

@@ -1,19 +1,17 @@
-# Step 1 — Foundation
+# PostgreSQL setup
 
-**Owner:** ________ · **Marks:** Database Implementation · **Needs first:** nothing (push this one first)
+Create the database once from the maintenance database:
 
-## Your job
-Give every teammate a working empty database with the three schemas, and prove Python can talk to it.
+```text
+psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f sql/00_setup/00_create_database.sql
+```
 
-## Create these files
-- `00_create_database.sql` — create database `powerpulse_dw`.
-- `01_create_schemas.sql` — inside `powerpulse_dw`, create schemas `project_staging`, `project_dw`, `project_reporting` (`CREATE SCHEMA IF NOT EXISTS`).
-- `../../etl/00_test_connection.py` — read `.env` (python-dotenv), connect with psycopg, print the PostgreSQL version and the three schema names.
+Set a custom name with `-v target_db=my_database`. Database creation is intentionally separate from the application pipeline.
 
-## Done when
-- In psql or pgAdmin, `\dn` lists the three schemas.
-- `python etl/00_test_connection.py` prints them.
-- Both scripts can be run twice without errors (`IF NOT EXISTS`).
+After `.env` points at the target database, either run `python etl/run_complete_pipeline.py` or install all physical objects with:
 
-## Also yours later (Step 5B)
-`sql/06_reporting/`, `etl/run_all.py`, the final README run order and the `phase2-submission` tag.
+```text
+psql -d powerpulse_dw -v ON_ERROR_STOP=1 -f sql/00_setup/10_install_warehouse.psql
+```
+
+`01_create_schemas.sql` and the consolidated installer are safe to rerun. They verify/create `project_staging`, `project_dw`, and `project_reporting` without changing Phase 3 analytical definitions.

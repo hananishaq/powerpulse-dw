@@ -248,6 +248,9 @@ def run_self_test(conn: psycopg.Connection) -> dict:
             f"SELECT rule_id, rule_name, rows_before, rows_after, rows_affected FROM {SCHEMA}.stg_cleaning_log "
             f"WHERE scope = 'ALL' ORDER BY log_id").fetchall()
     finally:                                     # always put the real data back
+        # A failed multi-statement cleaning script can leave its explicit
+        # transaction aborted. Clear that state before the guaranteed cleanup.
+        conn.rollback()
         run_sql_file(conn, SQL_DIR / "96_selftest_remove_dirty_rows.sql")
         run_sql_file(conn, SQL_DIR / "10_clean_staging.sql")
 

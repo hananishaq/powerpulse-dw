@@ -112,6 +112,11 @@ LEFT JOIN LATERAL (
     LIMIT 1
 ) v ON TRUE;
 
+-- tmp_checked contains every parsed column needed by later rules. Releasing
+-- the redundant wide predecessor now materially lowers peak disk use on a
+-- safe rerun before the 1.8M-cell audit table is built.
+DROP TABLE tmp_parsed;
+
 -- ---------------------------------------------------------------------
 -- Step 3. Duplicates on (authority_code, utc_hour_end) among valid rows (C09).
 --         Newest snapshot wins; ties broken by file name then source row.
@@ -136,11 +141,11 @@ CREATE TEMP TABLE tmp_cells AS
 SELECT r.raw_row_id,
        x.column_name,
        x.kind,
-       x.raw_value,
        (x.raw_value IS NOT NULL AND BTRIM(x.raw_value) = '')                AS is_blank,
        project_staging.try_numeric(x.raw_value)                             AS num_value,
-       r.source_file,
-       r.source_row
+       CASE WHEN BTRIM(x.raw_value) <> ''
+                  AND project_staging.try_numeric(x.raw_value) IS NULL
+            THEN x.raw_value END                                            AS invalid_value
 FROM project_staging.stg_eia930_balance_raw r
 JOIN tmp_final f ON f.raw_row_id = r.raw_row_id AND f.rn = 1
 CROSS JOIN LATERAL (VALUES
@@ -187,8 +192,13 @@ WHERE rn > 1;
 INSERT INTO project_staging.stg_load_exception
     (raw_row_id, rule_id, reason, action_taken, column_name, bad_value, source_file, source_row)
 SELECT raw_row_id, 'C06', 'NON_NUMERIC_MEASURE_SET_TO_NULL', 'VALUE_SET_NULL', column_name, raw_value, source_file, source_row::text
-FROM tmp_cells
-WHERE NOT is_blank AND num_value IS NULL;
+FROM (
+    SELECT c.raw_row_id, c.column_name, c.invalid_value AS raw_value,
+           r.source_file, r.source_row
+    FROM tmp_cells c
+    JOIN project_staging.stg_eia930_balance_raw r USING (raw_row_id)
+    WHERE c.invalid_value IS NOT NULL
+) invalid_cells;
 
 -- ---------------------------------------------------------------------
 -- Step 6. Load the clean table
@@ -274,7 +284,7 @@ SELECT 'C02', 'Text standardisation (TRIM + UPPER)', 'ALL',
        COUNT(*) FILTER (WHERE authority_raw IS DISTINCT FROM authority_code OR region_raw IS DISTINCT FROM region_code),
        'values changed in balancing_authority / region. Rule demo: '
        || quote_literal(' cISo ') || ' -> ' || quote_literal(UPPER(BTRIM(' cISo ')))
-FROM tmp_parsed;
+FROM tmp_checked;
 
 -- C03 / C04 / C05: rows entering and leaving each validation rule
 INSERT INTO project_staging.stg_cleaning_log (rule_id, rule_name, scope, rows_before, rows_after, rows_affected, detail)
@@ -297,7 +307,7 @@ INSERT INTO project_staging.stg_cleaning_log (rule_id, rule_name, scope, rows_be
 SELECT 'C06', 'Numeric conversion (text -> numeric(18,4))', 'ALL',
        (SELECT COUNT(*) FROM tmp_final WHERE rn = 1),
        (SELECT COUNT(*) FROM project_staging.stg_eia930_balance_clean),
-       COUNT(*) FILTER (WHERE NOT is_blank AND num_value IS NULL),
+       COUNT(*) FILTER (WHERE invalid_value IS NOT NULL),
        'rows_affected = cells that were not numeric and became NULL. Numeric cells converted: '
        || COUNT(*) FILTER (WHERE num_value IS NOT NULL)
        || '; blank cells: ' || COUNT(*) FILTER (WHERE is_blank)

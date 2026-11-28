@@ -122,4 +122,25 @@ DO UPDATE SET
     forecast_demand_mw = EXCLUDED.forecast_demand_mw,
     total_generation_mw = EXCLUDED.total_generation_mw,
     source_snapshot_key = EXCLUDED.source_snapshot_key,
-    source_row_number = EXCLUDED.source_row_number;
+    source_row_number = EXCLUDED.source_row_number
+WHERE ROW(
+    fact_hourly_demand.date_key,
+    fact_hourly_demand.hour_key,
+    fact_hourly_demand.local_hour_end,
+    fact_hourly_demand.utc_offset_minutes,
+    fact_hourly_demand.actual_demand_mw,
+    fact_hourly_demand.forecast_demand_mw,
+    fact_hourly_demand.total_generation_mw,
+    fact_hourly_demand.source_snapshot_key,
+    fact_hourly_demand.source_row_number
+) IS DISTINCT FROM ROW(
+    EXCLUDED.date_key,
+    EXCLUDED.hour_key,
+    EXCLUDED.local_hour_end,
+    EXCLUDED.utc_offset_minutes,
+    EXCLUDED.actual_demand_mw,
+    EXCLUDED.forecast_demand_mw,
+    EXCLUDED.total_generation_mw,
+    EXCLUDED.source_snapshot_key,
+    EXCLUDED.source_row_number
+);
