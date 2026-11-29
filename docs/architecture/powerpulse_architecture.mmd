@@ -1,0 +1,32 @@
+flowchart LR
+    classDef source fill:#E8F2FF,stroke:#2864A0,color:#173B5E
+    classDef stage fill:#E9F7F2,stroke:#27856C,color:#174F42
+    classDef warehouse fill:#FFF4DA,stroke:#BA7A16,color:#68440B
+    classDef report fill:#F3EAFE,stroke:#7552A7,color:#452D68
+    classDef monitor fill:#FDECEC,stroke:#B75151,color:#6E2929
+
+    A["EIA-930 source files"]:::source --> B["Acquisition<br/>checksums + source manifest"]:::source
+    B --> C["project_staging<br/>raw tables"]:::stage
+    C --> D["Cleaning + typed<br/>staging tables"]:::stage
+    D --> E["project_dw<br/>conformed dimensions"]:::warehouse
+    E --> F["project_dw facts<br/>hourly demand + generation"]:::warehouse
+    F --> G["project_reporting<br/>Q01-Q10 views"]:::report
+    G --> H["Analytical SQL<br/>ROLLUP + CUBE"]:::report
+    H --> I["Power BI dashboard"]:::report
+    I --> J["Business insights<br/>and decisions"]:::report
+
+    D -.-> K["Cleaning logs"]:::monitor
+    D -.-> L["ETL rejects<br/>rejected records"]:::monitor
+    E -.-> M["ETL run logs"]:::monitor
+    F -.-> M
+    F -.-> N["Data-quality results<br/>run ID · expected · actual · PASS/FAIL"]:::monitor
+    G -.-> O["Phase 3 validation evidence"]:::monitor
+    H -.-> O
+
+    subgraph Monitoring["Supporting evidence and monitoring"]
+      K
+      L
+      M
+      N
+      O
+    end

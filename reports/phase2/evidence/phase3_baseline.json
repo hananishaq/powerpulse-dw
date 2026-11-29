@@ -1,0 +1,13 @@
+{
+  "source": "reports/phase3/final/validation.json at origin/main 688cd7d",
+  "captured_before_phase2_integration": true,
+  "source_manifest_sha256": "8f18f4984d77b57fc063900b3c1c7a37c7b82819d5ac18eaebd17d91ecd8e0b8",
+  "demand_rows": 87720,
+  "generation_rows": 727720,
+  "observed_demand_mwh": "3579543533.0000",
+  "forecast_eligible_pairs": 87399,
+  "forecast_wape": "0.03590155543929012894",
+  "rollup_rows": 93,
+  "cube_rows": 30,
+  "sql_reconciliation": "passed"
+}

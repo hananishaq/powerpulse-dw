@@ -125,4 +125,21 @@ DO UPDATE SET
     utc_offset_minutes = EXCLUDED.utc_offset_minutes,
     generation_mw = EXCLUDED.generation_mw,
     source_snapshot_key = EXCLUDED.source_snapshot_key,
-    source_row_number = EXCLUDED.source_row_number;
+    source_row_number = EXCLUDED.source_row_number
+WHERE ROW(
+    fact_hourly_generation.date_key,
+    fact_hourly_generation.hour_key,
+    fact_hourly_generation.local_hour_end,
+    fact_hourly_generation.utc_offset_minutes,
+    fact_hourly_generation.generation_mw,
+    fact_hourly_generation.source_snapshot_key,
+    fact_hourly_generation.source_row_number
+) IS DISTINCT FROM ROW(
+    EXCLUDED.date_key,
+    EXCLUDED.hour_key,
+    EXCLUDED.local_hour_end,
+    EXCLUDED.utc_offset_minutes,
+    EXCLUDED.generation_mw,
+    EXCLUDED.source_snapshot_key,
+    EXCLUDED.source_row_number
+);
