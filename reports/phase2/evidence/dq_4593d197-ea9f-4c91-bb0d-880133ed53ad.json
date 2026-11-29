@@ -1,0 +1,715 @@
+{
+  "run": {
+    "run_id": "4593d197-ea9f-4c91-bb0d-880133ed53ad",
+    "started_at": "2026-11-28 20:41:53.313045+00:00",
+    "completed_at": "2026-11-28 20:42:18.736012+00:00",
+    "status": "PASS",
+    "source_commit": "4a95592c34854ce28888df92727fa61b591d37e8",
+    "server_version": "18.6",
+    "input_files": [
+      {
+        "file": "EIA930_BALANCE_2024_Jan_Jun_selected.csv",
+        "rows": 21835,
+        "original_file": "EIA930_BALANCE_2024_Jan_Jun.csv",
+        "subset_sha256": "2e754508a6acef06567364b22375f5bb464659981b73cbf847cfde9385f70f71",
+        "original_sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+        "absent_fuel_columns": [
+          "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+          "Net Generation (MW) from Pumped Storage",
+          "Net Generation (MW) from Solar without Integrated Battery Storage",
+          "Net Generation (MW) from Solar with Integrated Battery Storage",
+          "Net Generation (MW) from Wind without Integrated Battery Storage",
+          "Net Generation (MW) from Wind with Integrated Battery Storage",
+          "Net Generation (MW) from Battery Storage",
+          "Net Generation (MW) from Other Energy Storage",
+          "Net Generation (MW) from Unknown Energy Storage",
+          "Net Generation (MW) from Geothermal"
+        ],
+        "reported_fuel_columns": [
+          "Net Generation (MW) from Coal",
+          "Net Generation (MW) from Natural Gas",
+          "Net Generation (MW) from Nuclear",
+          "Net Generation (MW) from All Petroleum Products",
+          "Net Generation (MW) from Hydropower and Pumped Storage",
+          "Net Generation (MW) from Solar",
+          "Net Generation (MW) from Wind",
+          "Net Generation (MW) from Other Fuel Sources",
+          "Net Generation (MW) from Unknown Fuel Sources"
+        ]
+      },
+      {
+        "file": "EIA930_BALANCE_2024_Jul_Dec_selected.csv",
+        "rows": 22085,
+        "original_file": "EIA930_BALANCE_2024_Jul_Dec.csv",
+        "subset_sha256": "aafeeedd6d1614287aaca77ce9a83e37aa02019f71a74dabaf323177ce7a81e8",
+        "original_sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+        "absent_fuel_columns": [
+          "Net Generation (MW) from Hydropower and Pumped Storage",
+          "Net Generation (MW) from Solar",
+          "Net Generation (MW) from Wind"
+        ],
+        "reported_fuel_columns": [
+          "Net Generation (MW) from Coal",
+          "Net Generation (MW) from Natural Gas",
+          "Net Generation (MW) from Nuclear",
+          "Net Generation (MW) from All Petroleum Products",
+          "Net Generation (MW) from Other Fuel Sources",
+          "Net Generation (MW) from Unknown Fuel Sources",
+          "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+          "Net Generation (MW) from Pumped Storage",
+          "Net Generation (MW) from Solar without Integrated Battery Storage",
+          "Net Generation (MW) from Solar with Integrated Battery Storage",
+          "Net Generation (MW) from Wind without Integrated Battery Storage",
+          "Net Generation (MW) from Wind with Integrated Battery Storage",
+          "Net Generation (MW) from Battery Storage",
+          "Net Generation (MW) from Other Energy Storage",
+          "Net Generation (MW) from Unknown Energy Storage",
+          "Net Generation (MW) from Geothermal"
+        ]
+      },
+      {
+        "file": "EIA930_BALANCE_2025_Jan_Jun_selected.csv",
+        "rows": 21715,
+        "original_file": "EIA930_BALANCE_2025_Jan_Jun.csv",
+        "subset_sha256": "826f29984727b5c5bb733c584a6d7e18a31cdf34b35c10019e1f4da9390a9163",
+        "original_sha256": "fac4bb991dfa1dab3b4b35300ccab54ac99be13a40ce91954db8ddafb2816242",
+        "absent_fuel_columns": [
+          "Net Generation (MW) from Hydropower and Pumped Storage",
+          "Net Generation (MW) from Solar",
+          "Net Generation (MW) from Wind"
+        ],
+        "reported_fuel_columns": [
+          "Net Generation (MW) from Coal",
+          "Net Generation (MW) from Natural Gas",
+          "Net Generation (MW) from Nuclear",
+          "Net Generation (MW) from All Petroleum Products",
+          "Net Generation (MW) from Other Fuel Sources",
+          "Net Generation (MW) from Unknown Fuel Sources",
+          "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+          "Net Generation (MW) from Pumped Storage",
+          "Net Generation (MW) from Solar without Integrated Battery Storage",
+          "Net Generation (MW) from Solar with Integrated Battery Storage",
+          "Net Generation (MW) from Wind without Integrated Battery Storage",
+          "Net Generation (MW) from Wind with Integrated Battery Storage",
+          "Net Generation (MW) from Battery Storage",
+          "Net Generation (MW) from Other Energy Storage",
+          "Net Generation (MW) from Unknown Energy Storage",
+          "Net Generation (MW) from Geothermal"
+        ]
+      },
+      {
+        "file": "EIA930_BALANCE_2025_Jul_Dec_selected.csv",
+        "rows": 22085,
+        "original_file": "EIA930_BALANCE_2025_Jul_Dec.csv",
+        "subset_sha256": "929e01a1cb63a20644b37ecdfb00e96d248e843a0ffbfcc3d31cd43d16e956d6",
+        "original_sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+        "absent_fuel_columns": [
+          "Net Generation (MW) from Hydropower and Pumped Storage",
+          "Net Generation (MW) from Solar",
+          "Net Generation (MW) from Wind"
+        ],
+        "reported_fuel_columns": [
+          "Net Generation (MW) from Coal",
+          "Net Generation (MW) from Natural Gas",
+          "Net Generation (MW) from Nuclear",
+          "Net Generation (MW) from All Petroleum Products",
+          "Net Generation (MW) from Other Fuel Sources",
+          "Net Generation (MW) from Unknown Fuel Sources",
+          "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+          "Net Generation (MW) from Pumped Storage",
+          "Net Generation (MW) from Solar without Integrated Battery Storage",
+          "Net Generation (MW) from Solar with Integrated Battery Storage",
+          "Net Generation (MW) from Wind without Integrated Battery Storage",
+          "Net Generation (MW) from Wind with Integrated Battery Storage",
+          "Net Generation (MW) from Battery Storage",
+          "Net Generation (MW) from Other Energy Storage",
+          "Net Generation (MW) from Unknown Energy Storage",
+          "Net Generation (MW) from Geothermal"
+        ]
+      }
+    ],
+    "error_message": null
+  },
+  "checks": [
+    {
+      "check_name": "demand_count",
+      "category": "Completeness",
+      "expected": "87720",
+      "actual": "87720",
+      "status": "PASS",
+      "detail": "Every source authority-hour is retained, including rows with NULL measures",
+      "checked_at": "2026-11-28 20:42:06.445441+00:00"
+    },
+    {
+      "check_name": "generation_count",
+      "category": "Completeness",
+      "expected": "727720",
+      "actual": "727720",
+      "status": "PASS",
+      "detail": "One fact exists for each numeric reported fuel cell",
+      "checked_at": "2026-11-28 20:42:06.494703+00:00"
+    },
+    {
+      "check_name": "expected_grid_count",
+      "category": "Completeness",
+      "expected": "87720",
+      "actual": "87720",
+      "status": "PASS",
+      "detail": "Expected authority/hour coverage comes from the frozen source profile",
+      "checked_at": "2026-11-28 20:42:06.507534+00:00"
+    },
+    {
+      "check_name": "missing_expected_hours",
+      "category": "Completeness",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "No expected authority/hour is absent from the demand fact",
+      "checked_at": "2026-11-28 20:42:06.616596+00:00"
+    },
+    {
+      "check_name": "unexpected_demand_hours",
+      "category": "Completeness",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "No demand fact falls outside frozen expected coverage",
+      "checked_at": "2026-11-28 20:42:06.689939+00:00"
+    },
+    {
+      "check_name": "null_actual",
+      "category": "Completeness",
+      "expected": "218",
+      "actual": "218",
+      "status": "PASS",
+      "detail": "Legitimate source blanks are retained as NULL, not zero",
+      "checked_at": "2026-11-28 20:42:06.702683+00:00"
+    },
+    {
+      "check_name": "null_forecast",
+      "category": "Completeness",
+      "expected": "218",
+      "actual": "218",
+      "status": "PASS",
+      "detail": "Legitimate source forecast blanks are retained",
+      "checked_at": "2026-11-28 20:42:06.711088+00:00"
+    },
+    {
+      "check_name": "null_total_generation",
+      "category": "Completeness",
+      "expected": "218",
+      "actual": "218",
+      "status": "PASS",
+      "detail": "Legitimate source total-generation blanks are retained",
+      "checked_at": "2026-11-28 20:42:06.719025+00:00"
+    },
+    {
+      "check_name": "any_core_null",
+      "category": "Completeness",
+      "expected": "316",
+      "actual": "316",
+      "status": "PASS",
+      "detail": "Authority-hours with at least one missing core measure",
+      "checked_at": "2026-11-28 20:42:06.728246+00:00"
+    },
+    {
+      "check_name": "all_core_null",
+      "category": "Completeness",
+      "expected": "120",
+      "actual": "120",
+      "status": "PASS",
+      "detail": "Authority-hours with all three core measures missing are retained",
+      "checked_at": "2026-11-28 20:42:06.736527+00:00"
+    },
+    {
+      "check_name": "raw_manifest_rows",
+      "category": "Completeness",
+      "expected": "87720",
+      "actual": "87720",
+      "status": "PASS",
+      "detail": "Raw landing count equals the selected subset manifest",
+      "checked_at": "2026-11-28 20:42:06.750748+00:00"
+    },
+    {
+      "check_name": "raw_per_file_mismatches",
+      "category": "Completeness",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Every source file reconciles independently to its manifest count",
+      "checked_at": "2026-11-28 20:42:06.797702+00:00"
+    },
+    {
+      "check_name": "clean_count",
+      "category": "Completeness",
+      "expected": "87720",
+      "actual": "87720",
+      "status": "PASS",
+      "detail": "Frozen baseline contains all typed staging rows",
+      "checked_at": "2026-11-28 20:42:06.816161+00:00"
+    },
+    {
+      "check_name": "baseline_exceptions",
+      "category": "Completeness",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "No cleaning exceptions remain after the isolated self-test restores baseline data",
+      "checked_at": "2026-11-28 20:42:06.817495+00:00"
+    },
+    {
+      "check_name": "dimension_date",
+      "category": "Completeness",
+      "expected": "731",
+      "actual": "731",
+      "status": "PASS",
+      "detail": "Required conformed dimension has its expected members",
+      "checked_at": "2026-11-28 20:42:06.818052+00:00"
+    },
+    {
+      "check_name": "dimension_hour",
+      "category": "Completeness",
+      "expected": "24",
+      "actual": "24",
+      "status": "PASS",
+      "detail": "Required conformed dimension has its expected members",
+      "checked_at": "2026-11-28 20:42:06.818116+00:00"
+    },
+    {
+      "check_name": "dimension_authority",
+      "category": "Completeness",
+      "expected": "5",
+      "actual": "5",
+      "status": "PASS",
+      "detail": "Required conformed dimension has its expected members",
+      "checked_at": "2026-11-28 20:42:06.818166+00:00"
+    },
+    {
+      "check_name": "dimension_energy_source",
+      "category": "Completeness",
+      "expected": "19",
+      "actual": "19",
+      "status": "PASS",
+      "detail": "Required conformed dimension has its expected members",
+      "checked_at": "2026-11-28 20:42:06.818213+00:00"
+    },
+    {
+      "check_name": "dimension_source_snapshot",
+      "category": "Completeness",
+      "expected": "4",
+      "actual": "4",
+      "status": "PASS",
+      "detail": "Required conformed dimension has its expected members",
+      "checked_at": "2026-11-28 20:42:06.818258+00:00"
+    },
+    {
+      "check_name": "source_to_staging_core",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "NULL-safe source comparison includes measures, time, and lineage",
+      "checked_at": "2026-11-28 20:42:07.120229+00:00"
+    },
+    {
+      "check_name": "staging_to_demand_fact",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Typed staging and demand fact agree at the authority/UTC-hour grain",
+      "checked_at": "2026-11-28 20:42:07.489092+00:00"
+    },
+    {
+      "check_name": "source_to_demand_fact",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Independent CSV parse agrees with every demand fact attribute",
+      "checked_at": "2026-11-28 20:42:07.840075+00:00"
+    },
+    {
+      "check_name": "source_to_generation_fact",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Independent numeric fuel cells agree with generation facts",
+      "checked_at": "2026-11-28 20:42:11.718876+00:00"
+    },
+    {
+      "check_name": "demand_total_difference_mwh",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0.0000",
+      "status": "PASS",
+      "detail": "Observed hourly demand total equals the independent source total",
+      "checked_at": "2026-11-28 20:42:11.793076+00:00"
+    },
+    {
+      "check_name": "generation_total_difference_mwh",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0.0000",
+      "status": "PASS",
+      "detail": "Signed reported fuel generation total equals the independent source total",
+      "checked_at": "2026-11-28 20:42:12.142990+00:00"
+    },
+    {
+      "check_name": "generation_count_difference",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Staging/source numeric fuel observations reconcile to generation facts",
+      "checked_at": "2026-11-28 20:42:12.354481+00:00"
+    },
+    {
+      "check_name": "negative_fuel_retained",
+      "category": "Accuracy",
+      "expected": "31007",
+      "actual": "31007",
+      "status": "PASS",
+      "detail": "Negative reported net generation is valid source data and remains signed",
+      "checked_at": "2026-11-28 20:42:12.469411+00:00"
+    },
+    {
+      "check_name": "forecast_eligible_pairs",
+      "category": "Accuracy",
+      "expected": "87399",
+      "actual": "87399",
+      "status": "PASS",
+      "detail": "Forecast population requires actual > 0 and forecast >= 0",
+      "checked_at": "2026-11-28 20:42:12.488797+00:00"
+    },
+    {
+      "check_name": "reconciliation_comparable",
+      "category": "Accuracy",
+      "expected": "87471",
+      "actual": "87471",
+      "status": "PASS",
+      "detail": "Fuel-total comparison requires a reported total and at least one fuel value",
+      "checked_at": "2026-11-28 20:42:13.444250+00:00"
+    },
+    {
+      "check_name": "reconciliation_flags",
+      "category": "Accuracy",
+      "expected": "6958",
+      "actual": "6958",
+      "status": "PASS",
+      "detail": "Known source diagnostic: residual exceeds max(10 MW, 1% of total)",
+      "checked_at": "2026-11-28 20:42:14.462578+00:00"
+    },
+    {
+      "check_name": "reconciliation_pjm_flags",
+      "category": "Accuracy",
+      "expected": "6873",
+      "actual": "6873",
+      "status": "PASS",
+      "detail": "Known PJM source discrepancies are disclosed, not corrected",
+      "checked_at": "2026-11-28 20:42:15.503850+00:00"
+    },
+    {
+      "check_name": "reconciliation_erco_flags",
+      "category": "Accuracy",
+      "expected": "85",
+      "actual": "85",
+      "status": "PASS",
+      "detail": "Known ERCO source discrepancies are disclosed, not corrected",
+      "checked_at": "2026-11-28 20:42:16.505200+00:00"
+    },
+    {
+      "check_name": "safe_join_row_difference",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Generation is aggregated to authority/hour before joining demand",
+      "checked_at": "2026-11-28 20:42:16.574398+00:00"
+    },
+    {
+      "check_name": "safe_join_demand_difference",
+      "category": "Accuracy",
+      "expected": "0",
+      "actual": "0.0000",
+      "status": "PASS",
+      "detail": "The generation comparison does not multiply demand totals",
+      "checked_at": "2026-11-28 20:42:16.656350+00:00"
+    },
+    {
+      "check_name": "demand_orphan_or_null_keys",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Every demand dimension reference resolves",
+      "checked_at": "2026-11-28 20:42:16.715551+00:00"
+    },
+    {
+      "check_name": "generation_orphan_or_null_keys",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Every generation dimension reference resolves",
+      "checked_at": "2026-11-28 20:42:17.201514+00:00"
+    },
+    {
+      "check_name": "duplicate_demand_grains",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Demand business key is authority + UTC hour",
+      "checked_at": "2026-11-28 20:42:17.235840+00:00"
+    },
+    {
+      "check_name": "duplicate_generation_grains",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Generation business key adds original fuel category",
+      "checked_at": "2026-11-28 20:42:17.976832+00:00"
+    },
+    {
+      "check_name": "unmatched_staging_dimensions",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Dimension candidates are checked before inner joins can hide missing mappings",
+      "checked_at": "2026-11-28 20:42:18.086956+00:00"
+    },
+    {
+      "check_name": "unmatched_fuel_mapping",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Every original fuel header resolves to a conformed dimension member",
+      "checked_at": "2026-11-28 20:42:18.089327+00:00"
+    },
+    {
+      "check_name": "dimension_source_hash_mismatches",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Every manifest file/hash resolves to immutable source lineage",
+      "checked_at": "2026-11-28 20:42:18.089636+00:00"
+    },
+    {
+      "check_name": "fuel_category_semantics",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Fuel labels and groups agree with the supplied reference CSV",
+      "checked_at": "2026-11-28 20:42:18.090020+00:00"
+    },
+    {
+      "check_name": "authority_reference_attributes",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Authority and region attributes agree with the supplied reference CSV",
+      "checked_at": "2026-11-28 20:42:18.090456+00:00"
+    },
+    {
+      "check_name": "date_dimension_attributes",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Calendar attributes are deterministic functions of operating date",
+      "checked_at": "2026-11-28 20:42:18.091972+00:00"
+    },
+    {
+      "check_name": "hour_dimension_attributes",
+      "category": "Integrity",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS",
+      "detail": "Hour labels remain zero-padded 00-23 source-local hour-ending buckets",
+      "checked_at": "2026-11-28 20:42:18.092327+00:00"
+    },
+    {
+      "check_name": "negative_duplicate_detector",
+      "category": "Negative test",
+      "expected": "1",
+      "actual": "1",
+      "status": "PASS",
+      "detail": "Injected duplicate grain was detected in an unconstrained scratch copy",
+      "checked_at": "2026-11-28 20:42:18.101521+00:00"
+    },
+    {
+      "check_name": "negative_orphan_detector",
+      "category": "Negative test",
+      "expected": "2",
+      "actual": "2",
+      "status": "PASS",
+      "detail": "Both injected unknown-authority references were detected",
+      "checked_at": "2026-11-28 20:42:18.101812+00:00"
+    },
+    {
+      "check_name": "negative_missing_authority_detector",
+      "category": "Negative test",
+      "expected": "17544",
+      "actual": "17544",
+      "status": "PASS",
+      "detail": "Independent coverage detects an entirely removed authority",
+      "checked_at": "2026-11-28 20:42:18.269896+00:00"
+    },
+    {
+      "check_name": "negative_boundary_hour_detector",
+      "category": "Negative test",
+      "expected": "1",
+      "actual": "1",
+      "status": "PASS",
+      "detail": "Independent coverage detects a removed first boundary hour",
+      "checked_at": "2026-11-28 20:42:18.466908+00:00"
+    },
+    {
+      "check_name": "negative_fanout_detector",
+      "category": "Negative test",
+      "expected": "1",
+      "actual": "1",
+      "status": "PASS",
+      "detail": "Unsafe mixed-grain join changes demand totals and is detected",
+      "checked_at": "2026-11-28 20:42:18.485451+00:00"
+    }
+  ],
+  "metrics": {
+    "demand_rows": 87720,
+    "generation_rows": 727720,
+    "demand_mwh": "3579543533.0000",
+    "generation_mwh": "3511031819.0000",
+    "forecast_eligible_pairs": 87399
+  },
+  "negative_tests_requested": true,
+  "input_files": [
+    {
+      "file": "EIA930_BALANCE_2024_Jan_Jun_selected.csv",
+      "original_file": "EIA930_BALANCE_2024_Jan_Jun.csv",
+      "rows": 21835,
+      "subset_sha256": "2e754508a6acef06567364b22375f5bb464659981b73cbf847cfde9385f70f71",
+      "original_sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+      "reported_fuel_columns": [
+        "Net Generation (MW) from Coal",
+        "Net Generation (MW) from Natural Gas",
+        "Net Generation (MW) from Nuclear",
+        "Net Generation (MW) from All Petroleum Products",
+        "Net Generation (MW) from Hydropower and Pumped Storage",
+        "Net Generation (MW) from Solar",
+        "Net Generation (MW) from Wind",
+        "Net Generation (MW) from Other Fuel Sources",
+        "Net Generation (MW) from Unknown Fuel Sources"
+      ],
+      "absent_fuel_columns": [
+        "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+        "Net Generation (MW) from Pumped Storage",
+        "Net Generation (MW) from Solar without Integrated Battery Storage",
+        "Net Generation (MW) from Solar with Integrated Battery Storage",
+        "Net Generation (MW) from Wind without Integrated Battery Storage",
+        "Net Generation (MW) from Wind with Integrated Battery Storage",
+        "Net Generation (MW) from Battery Storage",
+        "Net Generation (MW) from Other Energy Storage",
+        "Net Generation (MW) from Unknown Energy Storage",
+        "Net Generation (MW) from Geothermal"
+      ]
+    },
+    {
+      "file": "EIA930_BALANCE_2024_Jul_Dec_selected.csv",
+      "original_file": "EIA930_BALANCE_2024_Jul_Dec.csv",
+      "rows": 22085,
+      "subset_sha256": "aafeeedd6d1614287aaca77ce9a83e37aa02019f71a74dabaf323177ce7a81e8",
+      "original_sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+      "reported_fuel_columns": [
+        "Net Generation (MW) from Coal",
+        "Net Generation (MW) from Natural Gas",
+        "Net Generation (MW) from Nuclear",
+        "Net Generation (MW) from All Petroleum Products",
+        "Net Generation (MW) from Other Fuel Sources",
+        "Net Generation (MW) from Unknown Fuel Sources",
+        "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+        "Net Generation (MW) from Pumped Storage",
+        "Net Generation (MW) from Solar without Integrated Battery Storage",
+        "Net Generation (MW) from Solar with Integrated Battery Storage",
+        "Net Generation (MW) from Wind without Integrated Battery Storage",
+        "Net Generation (MW) from Wind with Integrated Battery Storage",
+        "Net Generation (MW) from Battery Storage",
+        "Net Generation (MW) from Other Energy Storage",
+        "Net Generation (MW) from Unknown Energy Storage",
+        "Net Generation (MW) from Geothermal"
+      ],
+      "absent_fuel_columns": [
+        "Net Generation (MW) from Hydropower and Pumped Storage",
+        "Net Generation (MW) from Solar",
+        "Net Generation (MW) from Wind"
+      ]
+    },
+    {
+      "file": "EIA930_BALANCE_2025_Jan_Jun_selected.csv",
+      "original_file": "EIA930_BALANCE_2025_Jan_Jun.csv",
+      "rows": 21715,
+      "subset_sha256": "826f29984727b5c5bb733c584a6d7e18a31cdf34b35c10019e1f4da9390a9163",
+      "original_sha256": "fac4bb991dfa1dab3b4b35300ccab54ac99be13a40ce91954db8ddafb2816242",
+      "reported_fuel_columns": [
+        "Net Generation (MW) from Coal",
+        "Net Generation (MW) from Natural Gas",
+        "Net Generation (MW) from Nuclear",
+        "Net Generation (MW) from All Petroleum Products",
+        "Net Generation (MW) from Other Fuel Sources",
+        "Net Generation (MW) from Unknown Fuel Sources",
+        "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+        "Net Generation (MW) from Pumped Storage",
+        "Net Generation (MW) from Solar without Integrated Battery Storage",
+        "Net Generation (MW) from Solar with Integrated Battery Storage",
+        "Net Generation (MW) from Wind without Integrated Battery Storage",
+        "Net Generation (MW) from Wind with Integrated Battery Storage",
+        "Net Generation (MW) from Battery Storage",
+        "Net Generation (MW) from Other Energy Storage",
+        "Net Generation (MW) from Unknown Energy Storage",
+        "Net Generation (MW) from Geothermal"
+      ],
+      "absent_fuel_columns": [
+        "Net Generation (MW) from Hydropower and Pumped Storage",
+        "Net Generation (MW) from Solar",
+        "Net Generation (MW) from Wind"
+      ]
+    },
+    {
+      "file": "EIA930_BALANCE_2025_Jul_Dec_selected.csv",
+      "original_file": "EIA930_BALANCE_2025_Jul_Dec.csv",
+      "rows": 22085,
+      "subset_sha256": "929e01a1cb63a20644b37ecdfb00e96d248e843a0ffbfcc3d31cd43d16e956d6",
+      "original_sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+      "reported_fuel_columns": [
+        "Net Generation (MW) from Coal",
+        "Net Generation (MW) from Natural Gas",
+        "Net Generation (MW) from Nuclear",
+        "Net Generation (MW) from All Petroleum Products",
+        "Net Generation (MW) from Other Fuel Sources",
+        "Net Generation (MW) from Unknown Fuel Sources",
+        "Net Generation (MW) from Hydropower Excluding Pumped Storage",
+        "Net Generation (MW) from Pumped Storage",
+        "Net Generation (MW) from Solar without Integrated Battery Storage",
+        "Net Generation (MW) from Solar with Integrated Battery Storage",
+        "Net Generation (MW) from Wind without Integrated Battery Storage",
+        "Net Generation (MW) from Wind with Integrated Battery Storage",
+        "Net Generation (MW) from Battery Storage",
+        "Net Generation (MW) from Other Energy Storage",
+        "Net Generation (MW) from Unknown Energy Storage",
+        "Net Generation (MW) from Geothermal"
+      ],
+      "absent_fuel_columns": [
+        "Net Generation (MW) from Hydropower and Pumped Storage",
+        "Net Generation (MW) from Solar",
+        "Net Generation (MW) from Wind"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,16 @@
 # PowerPulse — Electricity Demand & Generation Data Warehouse
 
+**DL3004 Data Warehouse & Business Intelligence Lab — Final Project**
+FAST NUCES Lahore · Submitted to: Mr Shahzeb Mubashar
+
+| Group member | Roll number |
+|---|---|
+| Mohid | 24L-2510 |
+| Hanan | 24L-2537 |
+| Muaz Fahad | 24L-2563 |
+| Emaad | 24I-2516 |
+| Qasim | 24L-2517 |
+
 PowerPulse is a PostgreSQL dimensional warehouse over official EIA-930 hourly grid data for five U.S. balancing authorities (CISO, ERCO, ISNE, NYIS, and PJM), covering operating dates from 1 January 2024 through 31 December 2025. Two periodic-snapshot facts—hourly demand/forecast and net generation by fuel—share five conformed dimensions.
 
 ## Project status
